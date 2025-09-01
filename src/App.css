@@ -1,0 +1,206 @@
+/* admin-panel-new/src/App.css */
+
+:root {
+  --color-primary: #6a11cb; /* Deep Purple */
+  --color-primary-light: #2575fc; /* Bright Blue */
+  --color-secondary: #00f2fe; /* Cyan */
+  --color-secondary-dark: #4facfe; /* Lighter Blue */
+
+  --color-background-dark: #263238; /* Dark Blue-Gray (Material Design Blue Grey 900) */
+  --color-background-medium: #37474F; /* Blue-Gray 800 */
+  --color-background-light: #455A64; /* Blue-Gray 700 */
+
+  --color-text-light: #ECEFF1; /* Light Blue-Gray */
+  --color-text-medium: #B0BEC5;
+  --color-text-dark: #78909C;
+
+  --color-success: #34A853;
+  --color-error: #EA4335;
+  --color-border: #546E7A;
+
+  --gradient-background: linear-gradient(135deg, #1a2a3a, #2a1a3a); /* Dark blue-gray to dark purple-gray */
+  --gradient-button: linear-gradient(45deg, var(--color-secondary), var(--color-secondary-dark));
+
+  --shadow-subtle: 0 2px 5px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.5);
+  --shadow-strong: 0 10px 30px rgba(0, 0, 0, 0.7);
+  --gradient-component-background: linear-gradient(180deg, var(--color-background-medium) 0%, var(--color-background-dark) 100%);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-background); /* Apply gradient to body */
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  padding: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* General container styling for pages/content blocks */
+.container {
+  background-color: var(--color-background-medium);
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-medium);
+  margin-bottom: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid var(--color-border); /* Subtle border */
+}
+
+.container:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+
+.container h1 {
+  color: var(--color-secondary);
+  text-align: center;
+  margin-bottom: 35px;
+  font-size: 2.8em;
+  font-weight: 800;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.container h2 {
+  color: var(--color-text-light);
+  font-size: 2em;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.container form div {
+  margin-bottom: 22px;
+}
+
+.container label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-text-light);
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.container input[type="text"],
+.container input[type="email"],
+.container input[type="password"],
+.container input[type="number"],
+.container input[type="date"],
+.container input[type="time"],
+.container textarea,
+.container select {
+  width: calc(100% - 26px); /* Adjust for padding and border */
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background-light);
+  color: var(--color-text-light);
+  font-size: 1.05em;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.container input:focus,
+.container textarea:focus,
+.container select:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(0, 242, 254, 0.3); /* Focus ring with accent color */
+  background-color: var(--color-background-medium);
+  outline: none;
+}
+
+.container input::placeholder,
+.container textarea::placeholder {
+  color: var(--color-text-medium);
+}
+
+.container button {
+  background: var(--gradient-button); /* Apply gradient to buttons */
+  color: var(--color-background-dark);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.2em;
+  font-weight: 700;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadow-subtle);
+  background-size: 200% auto; /* For animation */
+}
+
+.container button:hover {
+  background-position: right center; /* Slide gradient on hover */
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+}
+
+.container p {
+  text-align: center;
+  margin-top: 25px;
+  font-weight: 500;
+  color: var(--color-text-medium);
+  font-size: 1.05em;
+}
+
+.container p.success {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.container p.error {
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  main {
+    padding: 20px;
+  }
+
+  .container {
+    padding: 25px;
+  }
+
+  .container h1 {
+    font-size: 2.2em;
+  }
+
+  .container button {
+    padding: 14px 25px;
+    font-size: 1.1em;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 15px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .container h1 {
+    font-size: 2em;
+  }
+
+  .container button {
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+}

@@ -1,0 +1,18 @@
+/* admin-panel-new/src/components/Footer.css */
+
+.app-footer {
+  background: var(--gradient-component-background); /* Use gradient for footer */
+  padding: 25px 0;
+  color: var(--color-text-light); /* Light text for better contrast */
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  margin-top: 40px;
+  box-shadow: 0 -2px 4px var(--shadow-subtle); /* Use subtle shadow */
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.9em;
+}
