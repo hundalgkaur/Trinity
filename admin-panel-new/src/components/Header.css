@@ -1,0 +1,111 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--color-background-medium);
+    border-bottom: 1px solid var(--color-border);
+    height: 60px; /* Fixed height */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-left {
+    flex: 1;
+}
+
+.sidebar-toggle-button {
+    background: transparent;
+    border: none;
+    color: var(--color-text-medium);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.sidebar-toggle-button:hover {
+    background: var(--color-background-light);
+    color: var(--color-text-light);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Increased gap for larger screens */
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.logout-button {
+    background: transparent;
+    border: none;
+    color: var(--color-text-medium);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.logout-button:hover {
+    background: var(--color-background-light);
+    color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 15px; /* Adjust padding */
+        height: 50px; /* Slightly smaller height */
+    }
+
+    .user-menu {
+        gap: 10px; /* Reduce gap */
+    }
+
+    .user-name {
+        font-size: 0.9em; /* Smaller font size */
+    }
+
+    .sidebar-toggle-button,
+    .logout-button {
+        padding: 5px; /* Smaller padding for buttons */
+    }
+
+    /* Adjustments for mobile/tablet */
+    .user-menu {
+        display: none; /* Hide user menu on smaller screens */
+    }
+
+    .header-left {
+        flex: none; /* Don't let it grow */
+        gap: 10px;
+    }
+
+    .header-right {
+        flex: 1; /* Allow it to take remaining space */
+        justify-content: flex-end; /* Push content to the right */
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 8px 10px;
+    }
+    /* user-name is already hidden by .user-menu display: none */
+}

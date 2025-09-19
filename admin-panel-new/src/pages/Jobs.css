@@ -1,0 +1,132 @@
+
+.job-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.job-row {
+    background: var(--color-background-medium);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all var(--transition-fast);
+}
+
+.job-row:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--color-primary);
+}
+
+.job-row-main {
+    flex: 1;
+}
+
+.job-row-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 4px;
+}
+
+.job-row-company {
+    font-size: 0.9em;
+    color: var(--color-accent);
+}
+
+.job-row-details {
+    display: flex;
+    gap: 24px;
+    flex: 2;
+    justify-content: center;
+}
+
+.job-row-detail {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-medium);
+}
+
+.job-row-detail .material-icons {
+    font-size: 1.1em;
+}
+
+.job-row-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.action-button {
+    background: transparent;
+    border: none;
+    color: var(--color-text-medium);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.action-button:hover {
+    background: var(--color-background-light);
+}
+
+.edit-button:hover {
+    color: var(--color-warning);
+}
+
+.delete-button:hover {
+    color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+    .job-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .job-row-main {
+        flex: none;
+        width: 100%;
+    }
+
+    .job-row-details {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+        flex: none;
+        width: 100%;
+    }
+
+    .job-row-actions {
+        align-self: flex-end;
+    }
+
+    .job-row-title {
+        font-size: 1.1em;
+    }
+
+    .job-row-company {
+        font-size: 0.85em;
+    }
+
+    .job-row-detail {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .job-row-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

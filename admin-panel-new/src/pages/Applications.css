@@ -1,0 +1,130 @@
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.application-card {
+    background: var(--color-background-medium);
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-medium);
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-large);
+    border-color: var(--color-primary);
+}
+
+.application-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.job-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.pending {
+    background-color: rgba(240, 173, 78, 0.2);
+    color: var(--color-warning);
+}
+
+.status-badge.selected {
+    background-color: rgba(92, 184, 92, 0.2);
+    color: var(--color-success);
+}
+
+.status-badge.not_selected {
+    background-color: rgba(217, 83, 79, 0.2);
+    color: var(--color-error);
+}
+
+.application-card-body {
+    margin-bottom: 20px;
+}
+
+.applicant-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.applicant-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+.applicant-name {
+    font-weight: 600;
+}
+
+.applicant-email {
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+}
+
+.application-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+}
+
+.detail-item .material-icons {
+    font-size: 1.1em;
+    color: var(--color-primary);
+}
+
+.resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.resume-link:hover {
+    color: var(--color-primary);
+}
+
+.application-card-footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}

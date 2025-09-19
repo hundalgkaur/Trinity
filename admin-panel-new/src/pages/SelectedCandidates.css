@@ -1,0 +1,75 @@
+
+.selected-candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+.candidate-card {
+    background: var(--color-background-medium);
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-medium);
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-large);
+    border-color: var(--color-primary);
+}
+
+.candidate-card-header {
+    margin-bottom: 20px;
+}
+
+.candidate-name {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin: 0 0 4px 0;
+}
+
+.job-title {
+    font-size: 1em;
+    color: var(--color-accent);
+    font-weight: 500;
+}
+
+.candidate-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.candidate-detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-text-medium);
+}
+
+.candidate-detail .material-icons {
+    font-size: 1.2em;
+    color: var(--color-primary);
+}
+
+.candidate-card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+
+
+.edit-button:hover {
+    color: var(--color-warning);
+}
+
+.delete-button:hover {
+    color: var(--color-error);
+}
