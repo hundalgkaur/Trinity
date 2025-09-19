@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import API_BASE_URL from '../config';
-import './Users.css'; // Import Users.css for consistent styling
+import './AddJob.css'; // Import AddJob.css for consistent styling
 
 const AddJob = () => {
   const navigate = useNavigate();
@@ -21,12 +20,17 @@ const AddJob = () => {
 
   const { title, company, location, description, requirements, salary, jobType, experienceLevel, workMode } = formData;
 
+  const [message, setMessage] = useState(''); // New state for success messages
+  const [error, setError] = useState(''); // New state for error messages
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage(''); // Clear previous messages
+    setError('');   // Clear previous errors
     try {
       const token = localStorage.getItem('token');
       const config = {
@@ -44,43 +48,55 @@ const AddJob = () => {
         requirements: requirementsArray,
       };
 
-      await axios.post(`${API_BASE_URL}/api/jobs`, jobData, config);
-      console.log('Job added successfully!'); // Fallback for no notification
+      await axios.post(`/api/jobs`, jobData, config);
+      setMessage('Job added successfully!'); // Use state message
       navigate('/jobs'); // Navigate back to the jobs list
     } catch (err) {
-      console.error(`Error adding job: ${err.response?.data?.message || err.message}`); // Fallback for no notification
+      setError(`Error adding job: ${err.response?.data?.message || err.message}`); // Use state error
     }
   };
 
   return (
     <div className="container">
-      <h1>Add New Job</h1>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">work</i>
+          <div className="header-text">
+            <h1>Add New Job</h1>
+            <p>Create a new job posting</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="add-job-card">
+        {message && <p className="success-message">{message}</p>}
+        {error && <p className="error-message">{error}</p>}
+        <form onSubmit={handleSubmit} className="add-job-form">
+        <div className="input-group">
           <label htmlFor="title">Job Title</label>
           <input type="text" id="title" name="title" value={title} onChange={handleChange} required />
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="company">Company</label>
           <input type="text" id="company" name="company" value={company} onChange={handleChange} required />
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="location">Location</label>
           <input type="text" id="location" name="location" value={location} onChange={handleChange} required />
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="description">Description</label>
           <textarea id="description" name="description" value={description} onChange={handleChange} required></textarea>
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="requirements">Requirements (comma-separated)</label>
           <input type="text" id="requirements" name="requirements" value={requirements} onChange={handleChange} />
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="salary">Salary</label>
           <input type="text" id="salary" name="salary" value={salary} onChange={handleChange} />
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="jobType">Job Type</label>
           <select id="jobType" name="jobType" value={jobType} onChange={handleChange} required>
             <option value="Full-time">Full-time</option>
@@ -90,9 +106,9 @@ const AddJob = () => {
             <option value="Internship">Internship</option>
           </select>
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label>Experience Level</label>
-          <div>
+          <div className="radio-group">
             <label>
               <input type="radio" name="experienceLevel" value="Entry-level" onChange={handleChange} checked={experienceLevel === 'Entry-level'} /> Entry-level
             </label>
@@ -104,9 +120,9 @@ const AddJob = () => {
             </label>
           </div>
         </div>
-        <div className="form-group">
+        <div className="input-group">
           <label>Work Mode</label>
-          <div>
+          <div className="radio-group">
             <label>
               <input type="radio" name="workMode" value="Offline" onChange={handleChange} checked={workMode === 'Offline'} /> Offline
             </label>
@@ -118,8 +134,9 @@ const AddJob = () => {
             </label>
           </div>
         </div>
-        <button type="submit" className="action-button">Add Job</button> {/* Added action-button class */}
+        <button type="submit" className="btn-primary">Add Job</button>
       </form>
+    </div>
     </div>
   );
 };

@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import API_BASE_URL from '../config';
 import axios from 'axios';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import './ResetPassword.css';
 
 function ResetPassword() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [message, setMessage] = useState('');
-  const { token } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const resetToken = location.state?.resetToken; // Get resetToken from state
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -16,8 +18,14 @@ function ResetPassword() {
       setMessage('Passwords do not match.');
       return;
     }
+
+    if (!resetToken) {
+        setMessage('Invalid or missing reset token.');
+        return;
+    }
+
     try {
-      await axios.post(`http://localhost:5001/api/auth/reset-password/${token}`, { password });
+      await axios.post(`/api/auth/reset-password`, { newPassword: password, resetToken });
       setMessage('Password has been reset successfully.');
       setTimeout(() => navigate('/login'), 2000);
     } catch (err) {
@@ -27,20 +35,48 @@ function ResetPassword() {
   };
 
   return (
-    <div className="container">
-      <h1>Reset Password</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>New Password:</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+    <div className="reset-password-container">
+      <div className="reset-password-card">
+        <div className="reset-password-header">
+          <i className="material-icons logo-icon">lock_reset</i>
+          <h1>Reset Password</h1>
+          <p>Enter your new password</p>
         </div>
-        <div>
-          <label>Confirm New Password:</label>
-          <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
-        </div>
-        <button type="submit">Reset Password</button>
-      </form>
-      {message && <p>{message}</p>}
+
+        <form onSubmit={handleSubmit} className="reset-password-form">
+          <div className="input-group">
+            <i className="material-icons">lock</i>
+            <input 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              required 
+              placeholder="New Password"
+            />
+          </div>
+
+          <div className="input-group">
+            <i className="material-icons">lock_outline</i>
+            <input 
+              type="password" 
+              value={confirmPassword} 
+              onChange={(e) => setConfirmPassword(e.target.value)} 
+              required 
+              placeholder="Confirm New Password"
+            />
+          </div>
+
+          <button type="submit" className="btn-primary">
+            <i className="material-icons">check_circle</i> Reset Password
+          </button>
+        </form>
+
+        {message && (
+          <div className={`message ${message.includes('successfully') ? 'success-message' : 'error-message'}`}>
+            {message}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

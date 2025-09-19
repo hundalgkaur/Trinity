@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# User panel specific ignores
+/user-panel/client/node_modules
+/user-panel/server/node_modules
+/user-panel/client/.env
+/user-panel/server/.env

@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../config';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
-import './SelectedCandidates.css'; // Import SelectedCandidates.css for specific styling
+import { useNavigate } from 'react-router-dom';
+import './SelectedCandidates.css';
 
 const SelectedCandidates = () => {
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
   const [selectedCandidates, setSelectedCandidates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [message, setMessage] = useState('');
 
   const fetchSelectedCandidates = async () => {
     try {
@@ -18,7 +19,7 @@ const SelectedCandidates = () => {
           Authorization: `Bearer ${token}`,
         },
       };
-      const res = await axios.get(`${API_BASE_URL}/api/selected-candidates`, config);
+      const res = await axios.get(`/api/selected-candidates`, config);
       setSelectedCandidates(res.data);
       setLoading(false);
     } catch (err) {
@@ -34,6 +35,8 @@ const SelectedCandidates = () => {
 
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this selected candidate?')) {
+      setMessage(''); // Clear previous messages
+      setError('');   // Clear previous errors
       try {
         const token = localStorage.getItem('token');
         const config = {
@@ -41,58 +44,77 @@ const SelectedCandidates = () => {
             Authorization: `Bearer ${token}`,
           },
         };
-        await axios.delete(`${API_BASE_URL}/api/selected-candidates/${id}`, config);
-        alert('Selected candidate deleted successfully!');
-        fetchSelectedCandidates(); // Re-fetch to update the list
+        await axios.delete(`/api/selected-candidates/${id}`, config);
+        setMessage('Selected candidate deleted successfully!');
+        fetchSelectedCandidates();
       } catch (err) {
         console.error(`Error deleting selected candidate: ${err.response?.data?.message || err.message}`);
-        alert(`Failed to delete selected candidate: ${err.response?.data?.message || err.message}`);
+        setError(`Failed to delete selected candidate: ${err.response?.data?.message || err.message}`);
       }
     }
   };
 
-  if (loading) return <div className="selected-candidates-container">Loading selected candidates...</div>;
-  if (error) return <div className="selected-candidates-container error-message">Error: {error}</div>;
+  if (loading) return <div className="loading-container">Loading selected candidates...</div>;
+  if (error) return <div className="error-container">Error: {error}</div>;
 
   return (
-    <div className="selected-candidates-container">
-      <h1>Selected Candidates</h1>
-      <div className="table-responsive-wrapper">
-        <table className="selected-candidates-table">
-          <thead>
-            <tr>
-              <th>Application ID</th>
-              <th>Job Title</th>
-              <th>Applicant Name</th>
-              <th>Applicant Email</th>
-              <th>Applicant Phone</th>
-              <th>Full Salary</th>
-              <th>Half Salary</th>
-              <th>Joining Date</th>
-              <th>Payment Status (TP)</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {selectedCandidates.map(candidate => (
-              <tr key={candidate._id}>
-                <td data-label="Application ID">{candidate.application ? candidate.application._id : 'N/A'}</td>
-                <td data-label="Job Title">{candidate.application && candidate.application.job ? candidate.application.job.title : 'N/A'}</td>
-                <td data-label="Applicant Name">{candidate.application && candidate.application.applicant ? candidate.application.applicant.name : 'N/A'}</td>
-                <td data-label="Applicant Email">{candidate.application ? candidate.application.email : 'N/A'}</td>
-                <td data-label="Applicant Phone">{candidate.application ? candidate.application.phone : 'N/A'}</td>
-                <td data-label="Full Salary">{candidate.fullSalary || 'N/A'}</td>
-                <td data-label="Half Salary">{candidate.halfSalary || 'N/A'}</td>
-                <td data-label="Joining Date">{candidate.joiningDate ? new Date(candidate.joiningDate).toLocaleDateString() : 'N/A'}</td>
-                <td data-label="Payment Status (TP)">{candidate.paymentToCandidateStatus || 'N/A'}</td>
-                <td data-label="Actions">
-                  <button className="action-button" onClick={() => navigate(`/selected-candidate-details/${candidate._id}`)}>Edit</button>
-                  <button className="action-button delete-button" onClick={() => handleDelete(candidate._id)}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+    <div className="container-fluid">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">check_circle</i>
+          <div className="header-text">
+            <h1>Selected Candidates</h1>
+            <p>View and manage all selected candidates</p>
+          </div>
+        </div>
+      </div>
+
+      {message && <p className="success-message">{message}</p>}
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="selected-candidates-grid">
+        {selectedCandidates.map(candidate => (
+          <div key={candidate._id} className="candidate-card">
+            <div className="candidate-card-header">
+                <h2 className="candidate-name">{candidate.application && candidate.application.applicant ? candidate.application.applicant.name : 'N/A'}</h2>
+                <span className="job-title">{candidate.application && candidate.application.job ? candidate.application.job.title : 'N/A'}</span>
+            </div>
+            <div className="candidate-card-body">
+                <div className="candidate-detail">
+                    <i className="material-icons">email</i>
+                    <span>{candidate.application ? candidate.application.email : 'N/A'}</span>
+                </div>
+                <div className="candidate-detail">
+                    <i className="material-icons">phone</i>
+                    <span>{candidate.application ? candidate.application.phone : 'N/A'}</span>
+                </div>
+                <div className="candidate-detail">
+                    <i className="material-icons">attach_money</i>
+                    <span>Full Salary: {candidate.fullSalary || 'N/A'}</span>
+                </div>
+                <div className="candidate-detail">
+                    <i className="material-icons">money_off</i>
+                    <span>Half Salary: {candidate.halfSalary || 'N/A'}</span>
+                </div>
+                <div className="candidate-detail">
+                    <i className="material-icons">event</i>
+                    <span>Joining Date: {candidate.joiningDate ? new Date(candidate.joiningDate).toLocaleDateString() : 'N/A'}</span>
+                </div>
+                <div className="candidate-detail">
+                    <i className="material-icons">payment</i>
+                    <span>Payment Status (TP): {candidate.paymentToCandidateStatus || 'N/A'}</span>
+                </div>
+            </div>
+            <div className="candidate-card-footer">
+                <button className="btn-primary edit-button" onClick={() => navigate(`/selected-candidate-details/${candidate._id}`)}>
+                    <i className="material-icons">edit</i>
+                </button>
+                <button className="btn-primary delete-button" onClick={() => handleDelete(candidate._id)}>
+                    <i className="material-icons">delete</i>
+                </button>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

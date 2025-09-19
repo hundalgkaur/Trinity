@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../config';
 import axios from 'axios';
 import { useAuth } from '../components/AuthContext';
-import { Link } from 'react-router-dom'; // Import Link
-import './Users.css'; // Import the CSS file
+import { Link } from 'react-router-dom';
+import './Users.css';
 
 function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { user: currentUser } = useAuth(); // Get current logged-in user
+  const { user: currentUser } = useAuth();
 
   const fetchUsers = async () => {
     try {
@@ -19,7 +19,7 @@ function Users() {
           Authorization: `Bearer ${token}`,
         },
       };
-      const response = await axios.get('http://localhost:5001/api/users', config);
+      const response = await axios.get(`${API_BASE_URL}/api/users`, config);
       setUsers(response.data);
       setLoading(false);
     } catch (err) {
@@ -42,8 +42,7 @@ function Users() {
             Authorization: `Bearer ${token}`,
           },
         };
-        await axios.delete(`http://localhost:5001/api/users/${id}`, config);
-        // Refetch users after successful deletion
+        await axios.delete(`${API_BASE_URL}/api/users/${id}`, config);
         fetchUsers();
       } catch (err) {
         setError(err.message);
@@ -52,38 +51,60 @@ function Users() {
     }
   };
 
-  if (loading) return <div className="users-container">Loading users...</div>;
-  if (error) return <div className="users-container error-message">Error: {error}</div>;
+  if (loading) return <div className="loading-container">Loading users...</div>;
+  if (error) return <div className="error-container">Error: {error}</div>;
 
   return (
-    <div className="users-container">
-      <h1>User Management</h1>
-      <Link to="/adduser" className="add-user-button">Add New User</Link> {/* Add button */}
-      <table className="users-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {users.map((user) => (
-            <tr key={user._id}>
-              <td data-label="ID">{user._id}</td>
-              <td data-label="Name">{user.name}</td>
-              <td data-label="Email">{user.email}</td>
-              <td data-label="Role">{user.role}</td>
-              <td data-label="Actions">
-                <Link to={`/edituser/${user._id}`}><button className="action-button edit-button">Edit</button></Link>
-                <button className="action-button delete-button" onClick={() => handleDelete(user._id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="container">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">group</i>
+          <div className="header-text">
+            <h1>User Management</h1>
+            <p>Manage user accounts and permissions</p>
+          </div>
+        </div>
+        <Link to="/adduser" className="btn-primary">
+          <i className="material-icons">add</i>
+          Add New User
+        </Link>
+      </div>
+
+      <div className="users-grid">
+        {users.map((user) => (
+          <div key={user._id} className="user-card">
+            <div className="user-card-header">
+              <div className="user-avatar">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
+              <div className="user-info">
+                <span className="user-name">{user.name}</span>
+                <span className="user-email">{user.email}</span>
+              </div>
+              <span className={`user-role-badge ${user.role}`}>{user.role}</span>
+            </div>
+            <div className="user-card-body">
+              <div className="user-id-container">
+                <i className="material-icons">fingerprint</i>
+                <span>{user._id}</span>
+              </div>
+            </div>
+            <div className="user-card-footer">
+              <Link to={`/edituser/${user._id}`} className="action-button edit-button">
+                <i className="material-icons">edit</i>
+                Edit
+              </Link>
+              <button 
+                className="action-button delete-button" 
+                onClick={() => handleDelete(user._id)}
+              >
+                <i className="material-icons">delete</i>
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

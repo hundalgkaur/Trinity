@@ -1,0 +1,90 @@
+
+.job-detail-page {
+    padding: 24px;
+}
+
+.job-detail-card {
+    background: var(--color-background-medium);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-medium);
+    color: var(--color-text-light);
+}
+
+.job-detail-header h1 {
+    font-size: 2.2em;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.job-detail-header h2 {
+    font-size: 1.5em;
+    color: var(--color-text-medium);
+    margin-bottom: 24px;
+}
+
+.job-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 20px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1em;
+    color: var(--color-text-medium);
+}
+
+.meta-item .material-icons {
+    font-size: 1.2em;
+    color: var(--color-accent);
+}
+
+.job-detail-section {
+    margin-bottom: 24px;
+}
+
+.job-detail-section h3 {
+    font-size: 1.4em;
+    color: var(--color-primary);
+    margin-bottom: 16px;
+}
+
+.job-detail-section p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: var(--color-text-light);
+}
+
+.job-detail-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.job-detail-section li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 1em;
+    color: var(--color-text-light);
+}
+
+.job-detail-section li .material-icons {
+    font-size: 1.2em;
+    color: var(--color-success);
+    margin-top: 2px;
+}
+
+.btn-primary {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}

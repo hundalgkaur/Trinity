@@ -22,7 +22,7 @@ const UserSchema = new mongoose.Schema({
   },
   phone: {
     type: String,
-    required: [true, 'Please add a phone number']
+    // Removed: required: [true, 'Please add a phone number']
   },
   password: {
     type: String,
@@ -32,6 +32,8 @@ const UserSchema = new mongoose.Schema({
   },
   resetPasswordToken: String,
   resetPasswordExpire: Date,
+  otp: String,
+  otpExpire: Date,
   createdAt: {
     type: Date,
     default: Date.now
@@ -41,11 +43,12 @@ const UserSchema = new mongoose.Schema({
 // Encrypt password using bcrypt
 UserSchema.pre('save', async function(next) {
   if (!this.isModified('password')) {
-    next();
+    return next(); // Only hash if password is modified
   }
 
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
+  next();
 });
 
 module.exports = mongoose.model('User', UserSchema);

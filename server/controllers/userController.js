@@ -18,7 +18,7 @@ exports.getUsers = async (req, res) => {
 // @route   POST /api/users
 // @access  Private/Admin
 exports.createUser = async (req, res) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password, phone, role } = req.body;
 
   try {
     let user = await User.findOne({ email });
@@ -30,13 +30,14 @@ exports.createUser = async (req, res) => {
       name,
       email,
       password,
+      phone,
       role
     });
 
     // Password hashing is handled by the pre-save hook in the User model
     await user.save();
 
-    res.status(201).json({ message: 'User created successfully', user: { id: user._id, name: user.name, email: user.email, role: user.role } });
+    res.status(201).json({ message: 'User created successfully', user: { id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role } });
   } catch (err) {
     console.error(err.message);
     res.status(500).send('Server Error');
@@ -65,23 +66,24 @@ exports.getUserById = async (req, res) => {
 // @route   PATCH /api/users/:id
 // // @access  Private/Admin
 exports.updateUser = async (req, res) => {
-  const { name, email, role } = req.body;
+  const { name, email, phone, role } = req.body;
 
   try {
     let user = await User.findById(req.params.id);
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' });
+      return res.status(404).json({ message: 'User not in userController.jsfound' });
     }
 
     // Update user fields
     user.name = name || user.name;
     user.email = email || user.email;
+    user.phone = phone || user.phone;
     user.role = role || user.role;
 
     await user.save();
 
-    res.json({ message: 'User updated successfully', user: { id: user._id, name: user.name, email: user.email, role: user.role } });
+    res.json({ message: 'User updated successfully', user: { id: user._id, name: user.name, email: user.email, phone: user.phone, role: user.role } });
   } catch (err) {
     console.error(err.message);
     res.status(500).send('Server Error');
