@@ -1,0 +1,106 @@
+
+.about-page .about-hero {
+    background-color: var(--color-background-medium);
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+    border-radius: 10px;
+    color: var(--color-text-light);
+}
+
+.about-page .about-hero p {
+    font-size: 1.2em;
+    color: var(--color-text-medium);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-mission-vision {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.mission-card,
+.vision-card {
+    background-color: var(--color-background-medium);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    padding: 30px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: var(--color-text-light);
+}
+
+.mission-card:hover,
+.vision-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-large);
+}
+
+.mission-card .material-icons,
+.vision-card .material-icons {
+    font-size: 2.5em;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.about-what-we-do {
+    margin-bottom: 40px;
+}
+
+.about-what-we-do h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--color-primary);
+}
+
+.what-we-do-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.point-item {
+    background-color: var(--color-background-medium);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    padding: 25px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: var(--color-text-light);
+}
+
+.point-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-large);
+}
+
+.point-item .material-icons {
+    font-size: 2.5em;
+    color: var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.about-commitment {
+    background-color: var(--color-primary);
+    padding: 50px 20px;
+    border-radius: 10px;
+    color: var(--color-text-dark);
+}
+
+.about-commitment h2 {
+    color: var(--color-text-dark);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.about-commitment p {
+    font-size: 1.1em;
+    color: var(--color-text-dark);
+    max-width: 800px;
+    margin: 0 auto;
+}

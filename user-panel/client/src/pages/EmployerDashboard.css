@@ -1,0 +1,196 @@
+
+.dashboard-section {
+    margin-bottom: 40px;
+    padding: 30px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-medium);
+    background-color: var(--color-background-medium);
+    color: var(--color-text-light);
+}
+
+.dashboard-section h2 {
+    color: var(--color-primary);
+    text-align: left;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-section h2 .material-icons {
+    font-size: 1.2em;
+}
+
+.form-card {
+    padding: 20px;
+    background-color: var(--color-background-dark);
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+}
+
+.job-post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group .material-icons {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-medium);
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 12px 12px 12px 50px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-background-dark);
+    color: var(--color-text-light);
+    font-size: 1em;
+    transition: border-color var(--transition-fast);
+    box-sizing: border-box;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.job-post-form .btn-primary {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+.job-list-grid,
+.applications-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.job-card,
+.application-card {
+    background-color: var(--color-background-dark);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.3s ease;
+}
+
+.job-card:hover,
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.job-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.job-card-title,
+.application-card-title {
+    font-size: 1.3em;
+    color: var(--color-primary);
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.job-card-company,
+.application-card-job {
+    color: var(--color-text-medium);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.job-card-description {
+    font-size: 0.9em;
+    color: var(--color-text-light);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.job-card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85em;
+    color: var(--color-text-medium);
+}
+
+.job-card-meta .material-icons {
+    font-size: 1em;
+    color: var(--color-accent);
+}
+
+.application-card-status {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.pending {
+    background-color: rgba(240, 173, 78, 0.2);
+    color: var(--color-warning);
+}
+
+.status-badge.reviewed {
+    background-color: rgba(70, 130, 180, 0.2);
+    color: steelblue;
+}
+
+.status-badge.interviewed {
+    background-color: rgba(147, 112, 219, 0.2);
+    color: mediumpurple;
+}
+
+.status-badge.accepted {
+    background-color: rgba(92, 184, 92, 0.2);
+    color: var(--color-success);
+}
+
+.status-badge.rejected {
+    background-color: rgba(217, 83, 79, 0.2);
+    color: var(--color-error);
+}
+
+.application-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.application-card-actions .btn-primary {
+    padding: 8px 15px;
+    font-size: 0.9em;
+}
+
+.application-card-actions select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background-dark);
+    color: var(--color-text-light);
+    font-size: 0.9em;
+}

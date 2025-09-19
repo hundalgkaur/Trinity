@@ -2,13 +2,14 @@ import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../config';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
-import './Applications.css'; // Import Applications.css for specific styling
+import './Applications.css';
 
 const Applications = () => {
   const navigate = useNavigate();
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [message, setMessage] = useState('');
 
   const normalizePath = (path) => {
     if (!path) return '';
@@ -24,7 +25,6 @@ const Applications = () => {
         },
       };
       const res = await axios.get(`${API_BASE_URL}/api/applications`, config);
-      console.log('Applications from backend:', res.data);
       setApplications(res.data);
       setLoading(false);
     } catch (err) {
@@ -36,27 +36,11 @@ const Applications = () => {
 
   useEffect(() => {
     fetchApplications();
-  }, []); // Fetch applications on component mount
-
-  const handleSendInterviewEmail = async (applicationId) => {
-    try {
-      const token = localStorage.getItem('token');
-      const config = {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      };
-      await axios.post(`${API_BASE_URL}/api/applications/${applicationId}/send-interview-email`, {}, config);
-      alert('Interview email sent successfully!');
-      // Optionally, refetch applications to update the emailStatus in the table
-      fetchApplications();
-    } catch (err) {
-      console.error('Error sending interview email:', err);
-      alert(`Failed to send interview email: ${err.response?.data?.message || err.message}`);
-    }
-  };
+  }, []);
 
   const handleSelectApplication = async (applicationId) => {
+    setMessage(''); // Clear previous messages
+    setError('');   // Clear previous errors
     try {
       const token = localStorage.getItem('token');
       const config = {
@@ -64,73 +48,91 @@ const Applications = () => {
           Authorization: `Bearer ${token}`,
         },
       };
-      await axios.patch(`${API_BASE_URL}/api/applications/${applicationId}/select`, {}, config);
-      alert('Application selected successfully!');
-      fetchApplications(); // Re-fetch applications to update the list
+      await axios.patch(`/api/applications/${applicationId}/select`, {}, config);
+      setMessage('Application selected successfully!');
+      fetchApplications();
     } catch (err) {
       console.error('Error selecting application:', err);
-      alert(`Failed to select application: ${err.response?.data?.message || err.message}`);
+      setError(`Failed to select application: ${err.response?.data?.message || err.message}`);
     }
   };
 
-  if (loading) return <div className="applications-container">Loading applications...</div>;
-  if (error) return <div className="applications-container error-message">Error: {error}</div>;
+  if (loading) return <div className="loading-container">Loading applications...</div>;
+  if (error) return <div className="error-container">Error: {error}</div>;
 
   return (
-    <div className="applications-container">
-      <h1>Application Management</h1>
-      <div className="table-responsive-wrapper">
-        <table className="applications-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Job Title</th>
-              <th>Applicant Name</th>
-              <th>Applicant Email</th>
-              <th>Applicant Phone</th>
-              <th>Resume</th>
-              <th>Payment Status</th>
-              <th>Email Status</th>
-              <th>Selection Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {applications.map(app => {
-              console.log('Applicant:', app.applicant);
-              return (
-                <tr key={app._id}>
-                  <td data-label="ID" className="column-id">{app._id}</td>
-                  <td data-label="Job Title">{app.job ? app.job.title : 'N/A'}</td>
-                  <td data-label="Applicant Name">{app.applicant ? app.applicant.name : 'N/A'}</td>
-                  <td data-label="Applicant Email">{app.applicant ? app.applicant.email : 'N/A'}</td>
-                  <td data-label="Applicant Phone" className="column-phone">{app.applicant ? app.applicant.phoneNumber : 'N/A'}</td>
-                  <td data-label="Resume">
-                    {app.resume ? (
-                      <a href={`http://localhost:5000/${normalizePath(app.resume)}`} target="_blank" rel="noopener noreferrer">View Resume</a>
+    <div className="container">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">assignment</i>
+          <div className="header-text">
+            <h1>Application Management</h1>
+            <p>Review and manage all job applications</p>
+          </div>
+        </div>
+      </div>
+
+      {message && <p className="success-message">{message}</p>}
+      {error && <p className="error-message">{error}</p>}
+
+      <div className="applications-grid">
+        {applications.map(app => (
+          <div key={app._id} className="application-card">
+            <div className="application-card-header">
+              <h2 className="job-title">{app.job ? app.job.title : 'N/A'}</h2>
+              <span className={`status-badge ${app.selectionStatus}`}>{app.selectionStatus}</span>
+            </div>
+            <div className="application-card-body">
+              <div className="applicant-info">
+                <div className="applicant-avatar">
+                  {app.applicant ? app.applicant.name.charAt(0).toUpperCase() : 'N'}
+                </div>
+                <div>
+                  <div className="applicant-name">{app.applicant ? app.applicant.name : 'N/A'}</div>
+                  <div className="applicant-email">{app.applicant ? app.applicant.email : 'N/A'}</div>
+                </div>
+              </div>
+              <div className="application-details">
+                <div className="detail-item">
+                  <i className="material-icons">phone</i>
+                  <span>{app.applicant ? app.applicant.phoneNumber : 'N/A'}</span>
+                </div>
+                <div className="detail-item">
+                  <i className="material-icons">payment</i>
+                  <span>{app.paymentStatus || 'N/A'}</span>
+                </div>
+                <div className="detail-item">
+                  <i className="material-icons">email</i>
+                  <span>{app.emailStatus || 'N/A'}</span>
+                </div>
+                <div className="detail-item">
+                  {app.resume ? (
+                      <a href={`${API_BASE_URL}/${normalizePath(app.resume)}`} target="_blank" rel="noopener noreferrer" className="resume-link">
+                        <i className="material-icons">description</i>
+                        View Resume
+                      </a>
                     ) : (
-                      'N/A'
+                      <span>N/A</span>
                     )}
-                  </td>
-                  <td data-label="Payment Status">{app.paymentStatus || 'N/A'}</td>
-                  <td data-label="Email Status">{app.emailStatus || 'N/A'}</td>
-                  <td data-label="Selection Status">{app.selectionStatus || 'N/A'}</td>
-                  <td data-label="Actions">
-                    {app.paymentStatus === 'success' && app.emailStatus !== 'sent_interview_details' && (
-                      <button className="action-button" onClick={() => handleSendInterviewEmail(app._id)}>Send Interview Email</button>
-                    )}
-                    {app.paymentStatus === 'success' && (
-                      <Link to={`/schedule-interview/${app._id}`}><button className="action-button">Schedule Interview</button></Link>
-                    )}
-                    {(app.selectionStatus === 'pending' || app.selectionStatus === 'not_selected') && (
-                      <button className="action-button" onClick={() => navigate(`/select-candidate-form/${app._id}`)}>Select Application</button>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                </div>
+              </div>
+            </div>
+            <div className="application-card-footer">
+                {app.paymentStatus === 'success' && (
+                    <Link to={`/schedule-interview/${app._id}`} className="btn-primary">
+                        <i className="material-icons">schedule</i>
+                        Schedule Interview
+                    </Link>
+                )}
+                {(app.selectionStatus === 'pending' || app.selectionStatus === 'not_selected') && (
+                    <button className="btn-primary" onClick={() => navigate(`/select-candidate-form/${app._id}`)}>
+                        <i className="material-icons">how_to_reg</i>
+                        Select Application
+                    </button>
+                )}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -14,11 +14,18 @@ exports.login = async (req, res) => {
     // Check if user exists
     const user = await User.findOne({ email }).select('+password');
     if (!user) {
+      console.log('Login attempt: User not found for email:', email);
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
+    console.log('Login attempt:');
+    console.log('  Provided password (plain): ', password);
+    console.log('  Stored password (hashed): ', user.password);
+
     // Check password
     const isMatch = await bcrypt.compare(password, user.password);
+    console.log('  bcrypt.compare result: ', isMatch);
+
     if (!isMatch) {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
@@ -71,7 +78,7 @@ exports.register = async (req, res) => {
   }
 };
 
-// @desc    Forgot password
+// @desc    Forgot password - Generate and send OTP
 // @route   POST /api/auth/forgot-password
 // @access  Public
 exports.forgotPassword = async (req, res) => {
@@ -83,21 +90,16 @@ exports.forgotPassword = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    // Generate and hash password reset token
-    const resetToken = crypto.randomBytes(20).toString('hex');
+    // Generate 6-digit OTP
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
 
-    // Set token and expiry on user
-    user.resetPasswordToken = crypto.createHash('sha256').update(resetToken).digest('hex');
-    user.resetPasswordExpire = Date.now() + 10 * 60 * 1000; // 10 minutes
+    // Set OTP and expiry on user
+    user.otp = otp;
+    user.otpExpire = Date.now() + 10 * 60 * 1000; // 10 minutes
 
     await user.save();
 
-    // Create reset URL
-    const resetUrl = `http://localhost:3001/reset-password/${resetToken}`;
-
-    const message = `You are receiving this email because you (or someone else) has requested the reset of a password. Please make a PUT request to: 
-
- ${resetUrl}`;
+    const message = `Your OTP for password reset is: ${otp}. It is valid for 10 minutes.`;
 
     try {
       const transporter = nodemailer.createTransport({
@@ -110,18 +112,16 @@ exports.forgotPassword = async (req, res) => {
 
       await transporter.sendMail({
         to: user.email,
-        subject: 'Password reset token',
+        subject: 'Password Reset OTP',
         text: message
       });
 
-      res.status(200).json({ success: true, data: 'Email sent' });
+      res.status(200).json({ success: true, message: 'OTP sent to your email' });
     } catch (err) {
       console.log(err);
-      user.resetPasswordToken = undefined;
-      user.resetPasswordExpire = undefined;
-
+      user.otp = undefined;
+      user.otpExpire = undefined;
       await user.save();
-
       return res.status(500).json({ message: 'Email could not be sent' });
     }
 
@@ -131,30 +131,62 @@ exports.forgotPassword = async (req, res) => {
   }
 };
 
-// @desc    Reset password
-// @route   POST /api/auth/reset-password/:token
+// @desc    Verify OTP
+// @route   POST /api/auth/verify-otp
 // @access  Public
-exports.resetPassword = async (req, res) => {
-  // Get hashed token
-  const resetPasswordToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
+exports.verifyOtp = async (req, res) => {
+  const { email, otp } = req.body;
 
   try {
-    const user = await User.findOne({
-      resetPasswordToken,
-      resetPasswordExpire: { $gt: Date.now() }
-    });
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid email or OTP' });
+    }
+
+    // Check if OTP matches and is not expired
+    if (user.otp !== otp || user.otpExpire < Date.now()) {
+      return res.status(400).json({ message: 'Invalid or expired OTP' });
+    }
+
+    // Clear OTP fields after successful verification
+    user.otp = undefined;
+    user.otpExpire = undefined;
+    await user.save();
+
+    // Generate a temporary token for password reset
+    const resetToken = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '10m' });
+
+    res.status(200).json({ success: true, message: 'OTP verified', resetToken });
+
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server error');
+  }
+};
+
+// @desc    Reset password
+// @route   POST /api/auth/reset-password
+// @access  Public
+exports.resetPassword = async (req, res) => {
+  const { newPassword, resetToken } = req.body;
+
+  try {
+    const decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id);
 
     if (!user) {
       return res.status(400).json({ message: 'Invalid token' });
     }
 
-    // Set new password
-    user.password = req.body.password;
-    user.resetPasswordToken = undefined;
-    user.resetPasswordExpire = undefined;
+    console.log('Resetting password for user:', user.email);
+    console.log('  New password (plain): ', newPassword);
+
+    // Set new password (will be hashed by pre-save hook)
+    user.password = newPassword;
     await user.save();
 
-    res.status(201).json({ success: true, data: 'Password updated successfully' });
+    res.status(200).json({ success: true, message: 'Password updated successfully' });
 
   } catch (err) {
     console.error(err.message);

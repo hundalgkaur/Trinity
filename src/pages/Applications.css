@@ -1,192 +1,130 @@
-/* Applications.css */
-
-.applications-container {
-  padding: 20px;
-  background-color: var(--color-background-dark);
-  color: var(--color-text-light);
-  min-height: calc(100vh - 60px);
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 24px;
 }
 
-.applications-container h1 {
-  color: var(--color-secondary);
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.table-responsive-wrapper {
-  overflow-x: auto;
-  margin-top: 20px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-medium);
-}
-
-.applications-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--gradient-component-background); /* Use gradient for table background */
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.applications-table th,
-.applications-table td {
-  border: 1px solid var(--color-border);
-  padding: 15px;
-  text-align: left;
-  color: var(--color-text-light);
-}
-
-.applications-table th {
-  background-color: var(--color-background-light);
-  color: var(--color-text-light);
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 0.9em;
-}
-
-.applications-table tbody tr:nth-child(even) {
-  background-color: var(--color-background-light); /* Alternate row color */
-}
-
-.applications-table tbody tr:nth-child(odd) {
-  background-color: var(--color-background-medium); /* Alternate row color */
-}
-
-.applications-table tbody tr:hover {
-  background-color: var(--color-background-light);
-  transform: scale(1.005);
-  transition: all 0.2s ease-in-out;
-}
-
-.action-button {
-  background: var(--gradient-button);
-  color: var(--color-background-dark);
-  border: none;
-  padding: 8px 12px;
-  margin-right: 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-subtle);
-}
-
-.action-button:hover {
-  background-position: right center;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-medium);
-}
-
-.delete-button {
-  background-color: var(--color-error);
-  color: var(--color-text-light);
-}
-
-.delete-button:hover {
-  background-color: var(--color-error);
-  opacity: 0.9;
-}
-
-.error-message {
-  color: var(--color-error);
-  text-align: center;
-  margin-top: 20px;
-}
-
-/* Responsive adjustments for tables */
-@media (max-width: 1200px) {
-  .applications-table th,
-  .applications-table td {
-    padding: 12px 8px; /* Slightly less padding */
-    font-size: 0.9em;
-  }
-
-  /* Hide specific columns for medium screens */
-  .applications-table .column-id,
-  .applications-table .column-phone {
-    display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .applications-table th,
-  .applications-table td {
-    padding: 10px;
-    font-size: 0.85em;
-  }
-
-  .action-button {
-    padding: 6px 10px;
-    font-size: 0.9em;
-    margin-right: 5px;
-  }
-}
-
-@media (max-width: 600px) {
-  .applications-table thead {
-    display: none; /* Hide table headers on small screens */
-  }
-
-  .applications-table,
-  .applications-table tbody,
-  .applications-table tr,
-  .applications-table td {
-    display: block; /* Make table elements behave like blocks */
-    width: 100%;
-  }
-
-  .applications-table tr {
-    margin-bottom: 15px;
+.application-card {
+    background: var(--color-background-medium);
+    border-radius: 16px;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: var(--shadow-subtle);
-    background-color: var(--color-background-medium); /* Ensure background for card */
-  }
-
-  .applications-table td {
-    text-align: right; /* Align content to the right */
-    padding-left: 50%; /* Make space for the label */
-    position: relative;
-    border: none; /* Remove individual cell borders */
-  }
-
-  .applications-table td::before {
-    content: attr(data-label); /* Use data-label for the pseudo-element content */
-    position: absolute;
-    left: 15px;
-    width: calc(50% - 30px); /* Space for label */
-    padding-right: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    color: var(--color-text-medium);
-    text-align: left;
-  }
-
-  .applications-table tbody tr:hover {
-    transform: none; /* Disable hover transform for card layout */
-    box-shadow: var(--shadow-medium);
-  }
-
-  .action-button {
-    width: calc(100% - 16px); /* Full width buttons */
-    margin-bottom: 10px;
-    margin-right: 0;
-  }
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-medium);
 }
 
-@media (max-width: 480px) {
-  .applications-table th,
-  .applications-table td {
-    padding: 8px;
-    font-size: 0.8em;
-  }
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-large);
+    border-color: var(--color-primary);
+}
 
-  .action-button {
-    padding: 5px 8px;
+.application-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.job-title {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 12px;
     font-size: 0.8em;
-    margin-right: 3px;
-  }
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-badge.pending {
+    background-color: rgba(240, 173, 78, 0.2);
+    color: var(--color-warning);
+}
+
+.status-badge.selected {
+    background-color: rgba(92, 184, 92, 0.2);
+    color: var(--color-success);
+}
+
+.status-badge.not_selected {
+    background-color: rgba(217, 83, 79, 0.2);
+    color: var(--color-error);
+}
+
+.application-card-body {
+    margin-bottom: 20px;
+}
+
+.applicant-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.applicant-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+.applicant-name {
+    font-weight: 600;
+}
+
+.applicant-email {
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+}
+
+.application-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+}
+
+.detail-item .material-icons {
+    font-size: 1.1em;
+    color: var(--color-primary);
+}
+
+.resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.resume-link:hover {
+    color: var(--color-primary);
+}
+
+.application-card-footer {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }

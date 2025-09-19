@@ -4,12 +4,14 @@ const {
   login,
   forgotPassword,
   resetPassword,
-  register // New Import
+  verifyOtp,
+  register
 } = require('../controllers/authController');
 
 router.post('/login', login);
 router.post('/forgot-password', forgotPassword);
-router.post('/reset-password/:token', resetPassword);
-router.post('/register', register); // New Route
+router.post('/verify-otp', verifyOtp);
+router.post('/reset-password', resetPassword);
+router.post('/register', register);
 
 module.exports = router;

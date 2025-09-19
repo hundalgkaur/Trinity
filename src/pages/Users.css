@@ -1,200 +1,103 @@
-/* Users.css */
 
-.users-container {
-  padding: 20px;
-  background-color: var(--color-background-dark); /* Use dark background from App.css */
-  color: var(--color-text-light); /* Use light text from App.css */
-  min-height: calc(100vh - 60px); /* Adjust based on header/footer */
+.users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
 }
 
-.users-container h1 {
-  color: var(--color-secondary); /* Use secondary accent for heading */
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.add-user-button {
-  display: inline-block;
-  background: var(--gradient-button); /* Use gradient for button */
-  color: var(--color-background-dark); /* Dark text on button */
-  border: none;
-  padding: 10px 15px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1em;
-  font-weight: bold;
-  text-decoration: none;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-subtle);
-}
-
-.add-user-button:hover {
-  background-position: right center; /* Animate gradient on hover */
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-medium);
-}
-
-.table-responsive-wrapper {
-  overflow-x: auto; /* Enable horizontal scrolling for tables on small screens */
-  margin-top: 20px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-medium);
-}
-
-.users-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--gradient-component-background); /* Use gradient for table background */
-  border-radius: 8px;
-  overflow: hidden; /* Ensures border-radius applies to children */
-}
-
-.users-table th,
-.users-table td {
-  border: 1px solid var(--color-border); /* Use border color from App.css */
-  padding: 15px;
-  text-align: left;
-  color: var(--color-text-light);
-}
-
-.users-table th {
-  background-color: var(--color-background-light); /* Light background for table headers */
-  color: var(--color-text-light); /* Light text on headers */
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 0.9em;
-}
-
-.users-table tbody tr:nth-child(even) {
-  background-color: var(--color-background-light); /* Alternate row color */
-}
-
-.users-table tbody tr:nth-child(odd) {
-  background-color: var(--color-background-medium); /* Alternate row color */
-}
-
-.users-table tbody tr:hover {
-  background-color: var(--color-background-light); /* Hover effect */
-  transform: scale(1.005); /* Subtle zoom on hover */
-  transition: all 0.2s ease-in-out;
-}
-
-.action-button {
-  background: var(--gradient-button); /* Use gradient for action buttons */
-  color: var(--color-background-dark); /* Dark text */
-  border: none;
-  padding: 8px 12px;
-  margin-right: 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  box-shadow: var(--shadow-subtle);
-}
-
-.action-button:hover {
-  background-position: right center;
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-medium);
-}
-
-.delete-button {
-  background-color: var(--color-error); /* Use error color for delete */
-  color: var(--color-text-light);
-}
-
-.delete-button:hover {
-  background-color: var(--color-error); /* Ensure hover color is consistent */
-  opacity: 0.9;
-}
-
-.error-message {
-  color: var(--color-error); /* Use error color from App.css */
-  text-align: center;
-  margin-top: 20px;
-}
-
-/* Responsive adjustments for tables */
-@media (max-width: 768px) {
-  .users-table th,
-  .users-table td {
-    padding: 10px;
-    font-size: 0.85em;
-  }
-
-  .action-button {
-    padding: 6px 10px;
-    font-size: 0.9em;
-    margin-right: 5px;
-  }
-}
-
-@media (max-width: 600px) {
-  .users-table thead {
-    display: none; /* Hide table headers on small screens */
-  }
-
-  .users-table,
-  .users-table tbody,
-  .users-table tr,
-  .users-table td {
-    display: block; /* Make table elements behave like blocks */
-    width: 100%;
-  }
-
-  .users-table tr {
-    margin-bottom: 15px;
+.user-card {
+    background: var(--color-background-medium);
+    border-radius: 16px;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: var(--shadow-subtle);
-    background-color: var(--color-background-medium); /* Ensure background for card */
-  }
-
-  .users-table td {
-    text-align: right; /* Align content to the right */
-    padding-left: 50%; /* Make space for the label */
-    position: relative;
-    border: none; /* Remove individual cell borders */
-  }
-
-  .users-table td::before {
-    content: attr(data-label); /* Use data-label for the pseudo-element content */
-    position: absolute;
-    left: 15px;
-    width: calc(50% - 30px); /* Space for label */
-    padding-right: 10px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-weight: bold;
-    color: var(--color-text-medium);
-    text-align: left;
-  }
-
-  .users-table tbody tr:hover {
-    transform: none; /* Disable hover transform for card layout */
-    box-shadow: var(--shadow-medium);
-  }
-
-  .action-button {
-    width: calc(100% - 16px); /* Full width buttons */
-    margin-bottom: 10px;
-    margin-right: 0;
-  }
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--transition-medium);
 }
 
-@media (max-width: 480px) {
-  .users-table th,
-  .users-table td {
-    padding: 8px;
-    font-size: 0.8em;
-  }
+.user-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-large);
+    border-color: var(--color-primary);
+}
 
-  .action-button {
-    padding: 5px 8px;
+.user-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-right: 16px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-text-light);
+}
+
+.user-email {
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+}
+
+.user-role-badge {
+    margin-left: auto;
+    padding: 6px 12px;
+    border-radius: 12px;
     font-size: 0.8em;
-    margin-right: 3px;
-  }
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.user-role-badge.admin {
+    background-color: rgba(240, 128, 128, 0.2);
+    color: var(--color-secondary);
+}
+
+.user-role-badge.employer {
+    background-color: rgba(159, 226, 191, 0.2);
+    color: var(--color-accent);
+}
+
+.user-role-badge.user {
+    background-color: rgba(106, 90, 205, 0.2);
+    color: var(--color-primary);
+}
+
+.user-card-body {
+    margin-bottom: 20px;
+}
+
+.user-id-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8em;
+    color: var(--color-text-medium);
+    background: var(--color-background-dark);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.user-card-footer {
+    margin-top: auto;
+    display: flex;
+    gap: 12px;
 }

@@ -1,0 +1,150 @@
+/* EditJob.css */
+
+.edit-job-page {
+  padding: 20px;
+}
+
+.edit-job-card {
+  background-color: var(--color-background-medium);
+  border-radius: 10px;
+  box-shadow: var(--shadow-medium);
+  padding: 30px;
+  margin-top: 20px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.edit-job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="password"],
+.input-group select,
+.input-group textarea {
+  padding: 12px 12px 12px 50px; /* Adjusted for icon space */
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1em;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Checkbox specific styling */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
+  color: var(--color-text-light);
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: auto; /* Override 100% width */
+  padding: 0; /* Override padding */
+  margin: 0; /* Override margin */
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-primary);
+  border-radius: 4px; /* Square for checkbox */
+  outline: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox-group input[type="checkbox"]:checked::before {
+  content: '\2713'; /* Checkmark character */
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  text-align: center;
+  line-height: 16px; /* Adjust to center checkmark */
+}
+
+.btn-primary {
+  background: var(--gradient-button);
+  color: var(--color-text-dark);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1em;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.success-message {
+  color: var(--color-success);
+  background-color: rgba(92, 184, 92, 0.2);
+  border: 1px solid var(--color-success);
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.error-message {
+  color: var(--color-error);
+  background-color: rgba(217, 83, 79, 0.2);
+  border: 1px solid var(--color-error);
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 20px;
+  text-align: center;
+}

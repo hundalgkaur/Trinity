@@ -1,8 +1,10 @@
+
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { useAuth } from '../components/AuthContext';
+import './Login.css';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -13,40 +15,64 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login attempt with:', { email, password });
     try {
-      const response = await axios.post('http://localhost:5001/api/auth/login', {
+      const response = await axios.post(`${API_BASE_URL}/api/auth/login`, {
         email,
         password,
       });
-      console.log('Login successful. Response:', response.data);
       setMessage('Login successful!');
       login(response.data.token, response.data.user);
-      navigate('/dashboard'); // Redirect to dashboard after login
+      navigate('/dashboard');
     } catch (err) {
-      console.error('Login failed. Error:', err);
       setMessage(err.response?.data?.message || 'Login failed.');
     }
   };
 
   return (
-    <div className="container">
-      <h1>Admin Login</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Email:</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+    <div className="login-container">
+      <div className="login-card">
+        <div className="login-header">
+          <i className="material-icons logo-icon">business_center</i>
+          <h1>Trinity Placements</h1>
+          <p>Admin Panel Login</p>
         </div>
-        <div>
-          <label>Password:</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+
+        <form onSubmit={handleSubmit} className="login-form">
+          <div className="input-group">
+            <i className="material-icons">email</i>
+            <input 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              required 
+              placeholder="Email"
+            />
+          </div>
+
+          <div className="input-group">
+            <i className="material-icons">lock</i>
+            <input 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              required 
+              placeholder="Password"
+            />
+          </div>
+
+          <button type="submit" className="login-button">Login</button>
+        </form>
+
+        {message && (
+          <div className={`message ${message.includes('successful') ? 'success' : 'error'}`}>
+            {message}
+          </div>
+        )}
+
+        <div className="login-footer">
+            <a href="/forgot-password">Forgot Password?</a>
         </div>
-        <div style={{ textAlign: 'right', marginBottom: '10px' }}>
-          <a href="/forgot-password">Forgot Password?</a>
-        </div>
-        <button type="submit">Login</button>
-      </form>
-      {message && <p>{message}</p>}
+      </div>
     </div>
   );
 }

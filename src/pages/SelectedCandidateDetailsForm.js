@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import API_BASE_URL from '../config';
-import '.././pages/Users.css'; // Import Users.css for consistent styling
+import './SelectedCandidateDetailsForm.css'; // Import for consistent styling
 
 const SelectedCandidateDetailsForm = () => {
   const { id: selectedCandidateId } = useParams(); // Get SelectedCandidate ID
@@ -11,6 +11,7 @@ const SelectedCandidateDetailsForm = () => {
   const [application, setApplication] = useState(null); // To store application details for display
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [message, setMessage] = useState('');
 
   const [formData, setFormData] = useState({
     fullSalary: '',
@@ -31,7 +32,7 @@ const SelectedCandidateDetailsForm = () => {
           },
         };
         // Fetch the SelectedCandidate details using its ID
-        const res = await axios.get(`${API_BASE_URL}/api/selected-candidates/${selectedCandidateId}`, config);
+        const res = await axios.get(`/api/selected-candidates/${selectedCandidateId}`, config);
         const selectedCandidateData = res.data;
 
         setApplication(selectedCandidateData.application); // Store the populated application object for display
@@ -73,6 +74,8 @@ const SelectedCandidateDetailsForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage(''); // Clear previous messages
+    setError('');   // Clear previous errors
     try {
       const token = localStorage.getItem('token');
       const config = {
@@ -82,45 +85,57 @@ const SelectedCandidateDetailsForm = () => {
         },
       };
       // Send data to update the SelectedCandidate entry using its ID
-      await axios.patch(`${API_BASE_URL}/api/selected-candidates/${selectedCandidateId}`, formData, config);
-      alert('Selected candidate details saved successfully!');
+      await axios.patch(`/api/selected-candidates/${selectedCandidateId}`, formData, config);
+      setMessage('Selected candidate details saved successfully!');
       navigate('/selected-candidates'); // Go back to selected candidates list
     } catch (err) {
       console.error(`Error saving selected candidate details: ${err.response?.data?.message || err.message}`);
-      alert(`Failed to save selected candidate details: ${err.response?.data?.message || err.message}`);
+      setError(`Failed to save selected candidate details: ${err.response?.data?.message || err.message}`);
     }
   };
 
-  if (loading) return <div className="users-container">Loading details...</div>;
-  if (error) return <div className="users-container error-message">Error: {error}</div>;
-  if (!application) return <div className="users-container">Application not found.</div>;
+  if (loading) return <div className="container">Loading details...</div>;
+  if (error) return <div className="container error-message">Error: {error}</div>;
+  if (!application) return <div className="container">Application not found.</div>;
 
   return (
-    <div className="users-container">
-      <h1>Add Details for Selected Candidate: {application.name}</h1>
-      <p>Job: {application.job ? application.job.title : 'N/A'} at {application.job ? application.job.company : 'N/A'}</p>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="fullSalary">Full Salary</label>
-          <input type="number" id="fullSalary" name="fullSalary" value={fullSalary} onChange={handleChange} required />
+    <div className="container">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">person_add</i>
+          <div className="header-text">
+            <h1>Edit Selected Candidate Details</h1>
+            <p>Modify details for the selected candidate</p>
+          </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="halfSalary">Half Salary (Advance)</label>
-          <input type="number" id="halfSalary" name="halfSalary" value={halfSalary} onChange={handleChange} readOnly /> {/* Read-only */}
-        </div>
-        <div className="form-group">
-          <label htmlFor="joiningDate">Joining Date</label>
-          <input type="date" id="joiningDate" name="joiningDate" value={joiningDate} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <label htmlFor="paymentToCandidateStatus">Payment Status (TP)</label>
-          <select id="paymentToCandidateStatus" name="paymentToCandidateStatus" value={paymentToCandidateStatus} onChange={handleChange} required>
-            <option value="pending">Pending</option>
-            <option value="paid">Paid</option>
-          </select>
-        </div>
-        <button type="submit" className="action-button">Save Details</button>
-      </form>
+      </div>
+
+      <div className="selected-candidate-details-card">
+        {message && <p className="success-message">{message}</p>}
+        {error && <p className="error-message">{error}</p>}
+        <form onSubmit={handleSubmit} className="selected-candidate-details-form">
+          <div className="input-group">
+            <label htmlFor="fullSalary">Full Salary</label>
+            <input type="number" id="fullSalary" name="fullSalary" value={fullSalary} onChange={handleChange} required />
+          </div>
+          <div className="input-group">
+            <label htmlFor="halfSalary">Half Salary (Advance)</label>
+            <input type="number" id="halfSalary" name="halfSalary" value={halfSalary} onChange={handleChange} readOnly /> {/* Read-only */}
+          </div>
+          <div className="input-group">
+            <label htmlFor="joiningDate">Joining Date</label>
+            <input type="date" id="joiningDate" name="joiningDate" value={joiningDate} onChange={handleChange} required />
+          </div>
+          <div className="input-group">
+            <label htmlFor="paymentToCandidateStatus">Payment Status (TP)</label>
+            <select id="paymentToCandidateStatus" name="paymentToCandidateStatus" value={paymentToCandidateStatus} onChange={handleChange} required>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+          <button type="submit" className="btn-primary">Save Details</button>
+        </form>
+      </div>
     </div>
   );
 };

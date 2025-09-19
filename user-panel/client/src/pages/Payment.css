@@ -1,0 +1,112 @@
+
+.payment-page {
+    padding: 24px;
+}
+
+.payment-card {
+    background: var(--color-background-medium);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-medium);
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.qr-section {
+    margin-bottom: 30px;
+}
+
+.qr-instruction {
+    font-size: 1.1em;
+    color: var(--color-text-light);
+    margin-bottom: 20px;
+}
+
+.qr-code-image {
+    width: 250px;
+    height: 250px;
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    background-color: var(--color-background-dark);
+    border-radius: 8px;
+}
+
+.upi-link-text {
+    font-size: 0.9em;
+    word-break: break-all;
+    margin-top: 15px;
+}
+
+.upi-link-text a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.upi-link-text a:hover {
+    text-decoration: underline;
+}
+
+.amount-to-pay {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-top: 15px;
+    color: var(--color-text-light);
+}
+
+.amount-to-pay span {
+    color: var(--color-success);
+}
+
+.transaction-note {
+    font-size: 0.9em;
+    color: var(--color-text-medium);
+    margin-top: 10px;
+}
+
+.transaction-id-section .input-group {
+    margin-bottom: 20px;
+}
+
+.transaction-id-section label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+}
+
+.transaction-id-section .input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 50px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    background: var(--color-background-dark);
+    color: var(--color-text-light);
+    font-size: 1em;
+    transition: border-color var(--transition-fast);
+    box-sizing: border-box;
+}
+
+.transaction-id-section .input-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.btn-primary {
+    width: auto;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+

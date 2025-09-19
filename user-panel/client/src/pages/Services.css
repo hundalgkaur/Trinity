@@ -1,0 +1,67 @@
+
+.services-page .services-intro,
+.services-page .services-outro {
+    text-align: center;
+    font-size: 1.1em;
+    margin-bottom: 40px;
+    color: var(--color-text-light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.service-category-card {
+    background-color: var(--color-background-medium);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-medium);
+    padding: 30px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: var(--color-text-light);
+}
+
+.service-category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-large);
+}
+
+.service-category-card h2 {
+    color: var(--color-primary);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+.service-category-card p {
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.service-features-list {
+    list-style: none;
+    padding: 0;
+}
+
+.service-features-list li {
+    margin-bottom: 20px;
+}
+
+.service-features-list li h3 {
+    color: var(--color-primary);
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-features-list li p {
+    font-size: 0.95em;
+    color: var(--color-text-light);
+}

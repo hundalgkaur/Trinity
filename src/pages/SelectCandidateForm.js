@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import API_BASE_URL from '../config';
-import '.././pages/Users.css'; // For consistent styling
+import './SelectCandidateForm.css'; // Import for consistent styling
 
 const SelectCandidateForm = () => {
   const { id: applicationId } = useParams(); // Get Application ID
   const navigate = useNavigate();
 
-  const [application, setApplication] = useState(null);
+  const [application, setApplication] = useState(null); // To store application details for display
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [message, setMessage] = useState(''); // New state for success messages
 
   const [formData, setFormData] = useState({
     fullSalary: '',
@@ -31,7 +31,7 @@ const SelectCandidateForm = () => {
           },
         };
         // Fetch the Application details
-        const res = await axios.get(`${API_BASE_URL}/api/applications/${applicationId}`, config);
+        const res = await axios.get(`/api/applications/${applicationId}`, config);
         setApplication(res.data);
         // Pre-fill salary from job if available
         if (res.data.job && res.data.job.salary) {
@@ -72,6 +72,8 @@ const SelectCandidateForm = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage(''); // Clear previous messages
+    setError('');   // Clear previous errors
     try {
       const token = localStorage.getItem('token');
       const config = {
@@ -81,7 +83,7 @@ const SelectCandidateForm = () => {
         },
       };
       // API call to create SelectedCandidate with full details
-      await axios.post(`${API_BASE_URL}/api/selected-candidates`, {
+      await axios.post(`/api/selected-candidates`, {
         applicationId: application._id,
         fullSalary: parseFloat(fullSalary),
         halfSalary: parseFloat(halfSalary),
@@ -89,40 +91,53 @@ const SelectCandidateForm = () => {
         trinityFee: parseFloat(trinityFee),
       }, config);
 
-      alert('Candidate selected and details saved successfully!');
+      setMessage('Candidate selected and details saved successfully!');
       navigate('/selected-candidates'); // Go back to selected candidates list
     } catch (err) {
       console.error(`Error saving selected candidate details: ${err.response?.data?.message || err.message}`);
-      alert(`Failed to save selected candidate details: ${err.response?.data?.message || err.message}`);
+      setError(`Failed to save selected candidate details: ${err.response?.data?.message || err.message}`);
     }
   };
 
-  if (loading) return <div className="users-container">Loading application details...</div>;
-  if (error) return <div className="users-container error-message">Error: {error}</div>;
-  if (!application) return <div className="users-container">Application not found.</div>;
+  if (loading) return <div className="container">Loading application details...</div>;
+  if (error) return <div className="container error-message">Error: {error}</div>;
+  if (!application) return <div className="container">Application not found.</div>;
 
   return (
-    <div className="users-container">
-      <h1>Select Candidate Details for {application.name} ({application.job ? application.job.title : 'N/A'})</h1>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="fullSalary">Full Salary</label>
-          <input type="number" id="fullSalary" name="fullSalary" value={fullSalary} onChange={handleChange} required />
+    <div className="container">
+      <div className="page-header">
+        <div className="header-content">
+          <i className="material-icons header-icon">how_to_reg</i>
+          <div className="header-text">
+            <h1>Select Candidate Details</h1>
+            <p>Enter details for the selected candidate</p>
+          </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="halfSalary">Half Salary (Advance)</label>
-          <input type="number" id="halfSalary" name="halfSalary" value={halfSalary} onChange={handleChange} readOnly />
-        </div>
-        <div className="form-group">
-          <label htmlFor="joiningDate">Joining Date</label>
-          <input type="date" id="joiningDate" name="joiningDate" value={joiningDate} onChange={handleChange} required />
-        </div>
-        <div className="form-group">
-          <label htmlFor="trinityFee">Amount to be paid to Trinity</label>
-          <input type="number" id="trinityFee" name="trinityFee" value={trinityFee} onChange={handleChange} required />
-        </div>
-        <button type="submit" className="action-button">Save Details</button>
-      </form>
+      </div>
+
+      <div className="select-candidate-card">
+        {message && <p className="success-message">{message}</p>}
+        {error && <p className="error-message">{error}</p>}
+        <form onSubmit={handleSubmit} className="select-candidate-form">
+          <div className="input-group">
+            <label htmlFor="fullSalary">Full Salary</label>
+            <input type="number" id="fullSalary" name="fullSalary" value={fullSalary} onChange={handleChange} required />
+          </div>
+          <div className="input-group">
+            <label htmlFor="halfSalary">Half Salary (Advance)</label>
+            <input type="number" id="halfSalary" name="halfSalary" value={halfSalary} onChange={handleChange} readOnly /> {/* Read-only */}
+          </div>
+          <div className="input-group">
+            <label htmlFor="joiningDate">Joining Date</label>
+            <input type="date" id="joiningDate" name="joiningDate" value={joiningDate} onChange={handleChange} required />
+          </div>
+          <div className="input-group">
+            <label htmlFor="trinityFee">Amount to be paid to Trinity</label>
+            <input type="number" id="trinityFee" name="trinityFee" value={trinityFee} onChange={handleChange} required />
+          </div>
+          <button type="submit" className="btn-primary">Save Details</button>
+        </form>
+      </div>
     </div>
   );
 };

@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../config';
 import axios from 'axios';
@@ -102,102 +101,212 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
-      <h1>Admin Dashboard</h1>
-      {user && <p>Welcome, {user.name} ({user.role})!</p>}
-      <button onClick={logout}>Logout</button>
-
-      <div className="dashboard-summary">
-        <div className="card">
-          <h2>Total Users 👥</h2>
-          <p>{userCount}</p>
+      {/* Welcome Header */}
+      <div className="dashboard-welcome">
+        <div className="welcome-content">
+          <h1 className="welcome-title">
+            Good morning, <span className="welcome-name">{user?.name || 'Admin'}</span>
+          </h1>
+          <p className="welcome-subtitle">
+            Here's what's happening with your placement management today
+          </p>
         </div>
-        <div className="card">
-          <h2>Total Jobs 💼</h2>
-          <p>{jobCount}</p>
-        </div>
-        <div className="card">
-          <h2>Total Applications 📝</h2>
-          <p>{applicationCount}</p>
-        </div>
-        <div className="card">
-          <h2>Selected Candidates ✅</h2>
-          <p>{selectedCandidateCount}</p>
-        </div>
-      </div>
-
-      <div className="dashboard-recent-activity">
-        <div className="recent-section">
-          <h2>Recent Users</h2>
-          {recentUsers.length === 0 ? (
-            <p>No recent users.</p>
-          ) : (
-            <ul>
-              {recentUsers.map(u => (
-                <li key={u._id}><strong>{u.name}</strong> ({u.email}) - {u.role}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="recent-section">
-          <h2>Recent Jobs</h2>
-          {recentJobs.length === 0 ? (
-            <p>No recent jobs.</p>
-          ) : (
-            <ul>
-              {recentJobs.map(j => (
-                <li key={j._id}><strong>{j.title}</strong> at {j.company} ({j.location})</li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="recent-section">
-          <h2>Recent Applications</h2>
-          {recentApplications.length === 0 ? (
-            <p>No recent applications.</p>
-          ) : (
-            <ul>
-              {recentApplications.map(a => (
-                <li key={a._id}><strong>{a.applicant ? a.applicant.name : 'N/A'}</strong> applied for <strong>{a.job ? a.job.title : 'N/A'}</strong> on {new Date(a.appliedDate).toLocaleDateString()}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="recent-section">
-          <h2>Recent Selected Candidates</h2>
-          {recentSelectedCandidates.length === 0 ? (
-            <p>No recent selected candidates.</p>
-          ) : (
-            <ul>
-              {recentSelectedCandidates.map(sc => (
-                <li key={sc._id}><strong>{sc.name}</strong> for <strong>{sc.job ? sc.job.title : 'N/A'}</strong> (Selected: {new Date(sc.selectedDate).toLocaleDateString()})</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-
-      <div className="dashboard-charts">
-        <h2>User Role Distribution</h2>
-        {userRoleData.labels.length > 0 ? (
-          <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-            <Pie data={userRoleData} />
+        <div className="welcome-actions">
+          <div className="date-display">
+            <div className="date-day">{new Date().getDate()}</div>
+            <div className="date-info">
+              <div className="date-month">{new Date().toLocaleDateString('en-US', { month: 'short' })}</div>
+              <div className="date-year">{new Date().getFullYear()}</div>
+            </div>
           </div>
-        ) : (
-          <p>No user role data available.</p>
-        )}
+        </div>
       </div>
 
-      <div className="dashboard-actions">
-        <Link to="/adduser"><button className="action-button">Add New User</button></Link>
-        <Link to="/users"><button className="action-button">Manage Users</button></Link>
-        <Link to="/addjob"><button className="action-button">Add New Job</button></Link>
-        <Link to="/jobs"><button className="action-button">Manage Jobs</button></Link>
-        <Link to="/applications"><button className="action-button">Manage Applications</button></Link>
-        <Link to="/selected-candidates"><button className="action-button">Manage Selected Candidates</button></Link>
+      {/* Stats Cards Grid */}
+      <div className="dashboard-stats">
+        <div className="stats-row">
+          <div className="stat-card primary-card">
+            <div className="stat-header">
+              <div className="stat-icon">💼</div>
+              <div className="stat-trend positive">+12%</div>
+            </div>
+            <div className="stat-content">
+              <div className="stat-number">{jobCount}</div>
+              <div className="stat-label">Total Jobs</div>
+              <div className="stat-sublabel">Active positions available</div>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-header">
+              <div className="stat-icon">👥</div>
+              <div className="stat-trend positive">+8%</div>
+            </div>
+            <div className="stat-content">
+              <div className="stat-number">{userCount}</div>
+              <div className="stat-label">Total Users</div>
+              <div className="stat-sublabel">Registered candidates</div>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-header">
+              <div className="stat-icon">📊</div>
+              <div className="stat-trend negative">-3%</div>
+            </div>
+            <div className="stat-content">
+              <div className="stat-number">{applicationCount}</div>
+              <div className="stat-label">Applications</div>
+              <div className="stat-sublabel">Pending reviews</div>
+            </div>
+          </div>
+          
+          <div className="stat-card">
+            <div className="stat-header">
+              <div className="stat-icon">✅</div>
+              <div className="stat-trend positive">+15%</div>
+            </div>
+            <div className="stat-content">
+              <div className="stat-number">{selectedCandidateCount}</div>
+              <div className="stat-label">Selected</div>
+              <div className="stat-sublabel">Successfully hired</div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Main Content Grid */}
+      <div className="dashboard-main-grid">
+        <div className="main-content-left">
+          {/* Recent Jobs */}
+          <div className="recent-jobs-card">
+            <div className="card-header">
+              <h3>Recent Jobs</h3>
+              <div className="schedule-controls">
+                <button className="schedule-btn active">Today</button>
+                <button className="schedule-btn">Tomorrow</button>
+              </div>
+            </div>
+            <div className="jobs-list">
+              {recentJobs.slice(0, 3).map((job, index) => (
+                <div key={job._id} className="job-item">
+                  <div className="job-route">
+                    <div className="job-from">
+                      <div className="job-code">{job.company}</div>
+                      <div className="job-city">{job.location}</div>
+                    </div>
+                    <div className="job-path">
+                      <div className="job-line"></div>
+                      <div className="job-plane">💼</div>
+                    </div>
+                    <div className="job-to">
+                      <div className="job-code">{job.title}</div>
+                      <div className="job-city">{job.salary || 'Competitive'}</div>
+                    </div>
+                  </div>
+                  <div className="job-details">
+                    <div className="job-time">
+                      <div className="departure-time">{new Date(job.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+                      <div className="arrival-time">Open</div>
+                    </div>
+                    <div className="job-info">
+                      <div className="job-duration">{job.jobType}</div>
+                      <div className="job-price">{job.experience}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="main-content-right">
+          {/* Statistics Chart */}
+          <div className="statistics-card">
+            <h3>Statistics</h3>
+            {userRoleData.labels.length > 0 ? (
+              <div className="chart-container">
+                <Pie 
+                  data={{
+                    ...userRoleData,
+                    datasets: [{
+                      ...userRoleData.datasets[0],
+                      backgroundColor: [
+                        'var(--color-primary)',
+                        'var(--color-secondary)', 
+                        'var(--color-accent)',
+                        'var(--color-success)',
+                        'var(--color-info)'
+                      ]
+                    }]
+                  }}
+                  options={{
+                    responsive: true,
+                    plugins: {
+                      legend: {
+                        position: 'bottom',
+                        labels: {
+                          color: 'var(--color-text-primary)',
+                          font: { size: 12 },
+                          padding: 20
+                        }
+                      }
+                    }
+                  }}
+                />
+              </div>
+            ) : (
+              <div className="chart-placeholder">
+                <div className="placeholder-icon">📊</div>
+                <p>No data available</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Actions Grid */}
+      <div className="dashboard-actions">
+        <h3>Quick Actions</h3>
+        <div className="actions-grid">
+          <Link to="/jobs" className="action-card">
+            <div className="action-icon">💼</div>
+            <div className="action-content">
+              <div className="action-title">Manage Jobs</div>
+              <div className="action-subtitle">View and manage all job postings</div>
+              <div className="action-stats">{jobCount} active</div>
+            </div>
+          </Link>
+
+          <Link to="/users" className="action-card">
+            <div className="action-icon">👥</div>
+            <div className="action-content">
+              <div className="action-title">User Management</div>
+              <div className="action-subtitle">Control user accounts and roles</div>
+              <div className="action-stats">{userCount} users</div>
+            </div>
+          </Link>
+
+          <Link to="/applications" className="action-card">
+            <div className="action-icon">📊</div>
+            <div className="action-content">
+              <div className="action-title">Applications</div>
+              <div className="action-subtitle">Review pending applications</div>
+              <div className="action-stats">{applicationCount} pending</div>
+            </div>
+          </Link>
+
+          <Link to="/selected-candidates" className="action-card">
+            <div className="action-icon">✅</div>
+            <div className="action-content">
+              <div className="action-title">Hired Candidates</div>
+              <div className="action-subtitle">Track successful placements</div>
+              <div className="action-stats">{selectedCandidateCount} hired</div>
+            </div>
+          </Link>
+        </div>
+      </div>
+
     </div>
   );
 };
